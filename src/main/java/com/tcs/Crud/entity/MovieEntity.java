@@ -5,67 +5,69 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "Movies")
 public class MovieEntity {
-	
-	@Id
-	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
-	
-	private String MovieName;
-	private String Hero;
-	private String ReleaseDate;
-	private String Description;
-	
-	@Lob
-	private byte[] Image;
 
-	public int getId() {
-		return id;
-	}
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
 
-	public void setId(int id) {
-		this.id = id;
-	}
+    private String MovieName;
+    private String ReleaseDate;
+    private String Hero;
+    
+    @Lob
+    @Column(columnDefinition = "LONGTEXT")
+    private String Description;
 
-	public String getMovieName() {
-		return MovieName;
-	}
 
-	public void setMovieName(String movieName) {
-		MovieName = movieName;
-	}
+   
+    private String Image;
 
-	public String getHero() {
-		return Hero;
-	}
 
-	public void setHero(String hero) {
-		Hero = hero;
-	}
+    public int getId() {
+        return id;
+    }
 
-	public String getReleaseDate() {
-		return ReleaseDate;
-	}
+    public void setId(int id) {
+        this.id = id;
+    }
 
-	public void setReleaseDate(String releaseDate) {
-		ReleaseDate = releaseDate;
-	}
+    public String getMovieName() {
+        return MovieName;
+    }
 
-	public String getDescription() {
-		return Description;
-	}
+    public void setMovieName(String movieName) {
+        MovieName = movieName;
+    }
 
-	public void setDescription(String description) {
-		Description = description;
-	}
+    public String getReleaseDate() {
+        return ReleaseDate;
+    }
 
-	public byte[] getImage() {
-		return Image;
-	}
+    public void setReleaseDate(String releaseDate) {
+        ReleaseDate = releaseDate;
+    }
 
-	public void setImage(byte[] image) {
-		this.Image = image;
-	}
-	
-	
+    public String getHero() {
+        return Hero;
+    }
 
+    public void setHero(String hero) {
+        Hero = hero;
+    }
+
+    public String getDescription() {
+        return Description;
+    }
+
+    public void setDescription(String description) {
+        Description = description;
+    }
+
+    public String getImage() {
+        return Image;
+    }
+
+    public void setImage(String image) {
+        Image = image;
+    }
 }
